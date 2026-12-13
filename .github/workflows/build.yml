@@ -19,6 +19,12 @@ jobs:
           curl -fL -o /tmp/sdk.tar.xz \
             https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz
           tar -xf /tmp/sdk.tar.xz -C "$THEOS/sdks"
+          if [ "$(uname -m)" = "arm64" ]; then LDID=ldid_macosx_arm64; else LDID=ldid_macosx_x86_64; fi
+          curl -fL -o /tmp/ldid "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/$LDID"
+          chmod +x /tmp/ldid
+          mkdir -p "$HOME/.local/bin"
+          cp /tmp/ldid "$HOME/.local/bin/ldid"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$THEOS/bin/dm.pl" || true
           echo "THEOS=$THEOS" >> "$GITHUB_ENV"
 
