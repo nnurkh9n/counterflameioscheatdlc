@@ -24,6 +24,6 @@ CounterFlame_CFLAGS = -fobjc-arc -std=c++17 -O2 -Wall \
 	-Wno-unused-function -Wno-deprecated-declarations
 CounterFlame_CCFLAGS = -fobjc-arc -std=c++17 -O2
 CounterFlame_FRAMEWORKS = UIKit Foundation QuartzCore
-CounterFlame_LDFLAGS = -undefined dynamic_lookup -not_for_dyld_shared_cache
+CounterFlame_LDFLAGS = -undefined dynamic_lookup -Wl,-not_for_dyld_shared_cache
 
 include $(THEOS_MAKE_PATH)/library.mk
