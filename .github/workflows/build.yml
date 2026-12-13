@@ -1,0 +1,38 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  dylib:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install theos + SDK
+        run: |
+          set -e
+          export THEOS=$HOME/theos
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks"
+          curl -fL -o /tmp/sdk.tar.xz \
+            https://github.com/theos/sdks/releases/download/master/iPhoneOS16.5.sdk.tar.xz
+          tar -xf /tmp/sdk.tar.xz -C "$THEOS/sdks"
+          "$THEOS/bin/dm.pl" || true
+          echo "THEOS=$THEOS" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          set -e
+          make clean || true
+          make FINALPACKAGE=1
+
+      - name: Show artifact
+        run: find .theos -name "*.dylib" -exec file {} \;
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CounterFlame-dylib
+          path: .theos/obj/**/CounterFlame.dylib
+          if-no-files-found: error
