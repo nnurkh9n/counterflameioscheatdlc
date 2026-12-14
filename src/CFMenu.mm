@@ -174,6 +174,23 @@ static UITextField* MakeField(NSString* placeholder, NSString* value) {
     return tf;
 }
 
+// ---------------------------------------------------------------- passthrough root
+//
+// The overlay window is fullscreen and transparent. Without this, UIKit gives
+// every touch to the window's root view and the game underneath receives
+// nothing. Returning nil for empty areas forwards touches to the game while
+// the fab and the panel keep theirs.
+
+@interface CFPassthroughView : UIView
+@end
+
+@implementation CFPassthroughView
+- (UIView*)hitTest:(CGPoint)point withEvent:(UIEvent*)event {
+    UIView* hit = [super hitTest:point withEvent:event];
+    return (hit == self) ? nil : hit;
+}
+@end
+
 // ---------------------------------------------------------------- ESP overlay
 
 @interface CFEspView : UIView
@@ -820,10 +837,14 @@ void PresentMenu() {
         gWindow.frame = UIScreen.mainScreen.bounds;
         gWindow.windowLevel = UIWindowLevelAlert + 1;
         gWindow.backgroundColor = UIColor.clearColor;
-        gWindow.rootViewController = [[UIViewController alloc] init];
-        gWindow.rootViewController.view.backgroundColor = UIColor.clearColor;
+        UIViewController* vc = [[UIViewController alloc] init];
+        CFPassthroughView* rootView = [[CFPassthroughView alloc] initWithFrame:gWindow.bounds];
+        rootView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        rootView.backgroundColor = UIColor.clearColor;
+        vc.view = rootView;
+        gWindow.rootViewController = vc;
 
-        UIView* root = gWindow.rootViewController.view;
+        UIView* root = rootView;
 
         CFEspView* esp = [[CFEspView alloc] initWithFrame:root.bounds];
         esp.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
