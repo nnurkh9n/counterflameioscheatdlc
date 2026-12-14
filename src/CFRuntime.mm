@@ -35,7 +35,8 @@ bool IdentityMatches() {
     NSString* bundleId = [b bundleIdentifier];
     NSString* version  = [b objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
     NSString* build    = [b objectForInfoDictionaryKey:@"CFBundleVersion"];
-    BOOL ok = bundleId && [bundleId isEqualToString:@(T::kBundleId)] &&
+    NSArray<NSString*>* parts = bundleId ? [bundleId componentsSeparatedByString:@"."] : nil;
+    BOOL ok = parts && [parts containsObject:@"CounterFlame"] &&
               version && [version isEqualToString:@(T::kVersion)];
     Log("[identity] %s %s (%s) matches=%d base=%p",
         bundleId.UTF8String ?: "?", version.UTF8String ?: "?", build.UTF8String ?: "?",
@@ -49,7 +50,7 @@ void Log(const char* fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
-    NSLog(@"[CF] %s", buf);
+    NSLog(@"[CF] %{public}s", buf);
 }
 
 void LogOnce(int key, const char* fmt, ...) {
@@ -63,7 +64,7 @@ void LogOnce(int key, const char* fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
-    NSLog(@"[CF] %s", buf);
+    NSLog(@"[CF] %{public}s", buf);
 }
 
 // ---- engine calls -------------------------------------------------------
