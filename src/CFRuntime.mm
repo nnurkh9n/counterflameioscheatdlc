@@ -1,7 +1,7 @@
 #include "CFRuntime.hpp"
 #include "CFTarget.hpp"
-
 #import <Foundation/Foundation.h>
+#import <os/log.h>
 #include <mach-o/dyld.h>
 #include <mach-o/loader.h>
 #include <cstdarg>
@@ -50,7 +50,7 @@ void Log(const char* fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
-    NSLog(@"[CF] %{public}s", buf);
+    os_log(OS_LOG_DEFAULT, "[CF] %{public}s", buf);
 }
 
 void LogOnce(int key, const char* fmt, ...) {
@@ -64,7 +64,7 @@ void LogOnce(int key, const char* fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
-    NSLog(@"[CF] %{public}s", buf);
+    os_log(OS_LOG_DEFAULT, "[CF] %{public}s", buf);
 }
 
 // ---- engine calls -------------------------------------------------------
