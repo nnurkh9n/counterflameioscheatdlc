@@ -1,9 +1,7 @@
 # Theos build for the CounterFlame control dylib.
 #
 # Produces .theos/obj/arm64/CounterFlame.dylib, which is what gets injected
-# into Payload/CounterFlame.app/Frameworks/UnityFramework.framework/.
-
-ARCHS = arm64 arm64e
+# into Payload/CounterFlame.app/Frameworks/UnityFramework.framework/.ARCHS = arm64
 TARGET = iphone:clang:16.5:15.0
 INSTALL_TARGET_PROCESSES = CounterFlame
 
