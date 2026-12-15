@@ -186,7 +186,7 @@ static UIView* ColorRow(CGFloat w, NSString* title, int Config::*m) {
 }
 
 static UIView* FieldRow(CGFloat w, NSString* label, NSString* placeholder,
-                        char* buf, size_t cap, UITextField** out) {
+                        char* buf, size_t cap, UITextField* __strong* out) {
     UIView* row = [[UIView alloc] initWithFrame:CGRectMake(0, 0, w, 68)];
     UILabel* l = MakeLabel(label, 11, TextDim(), UIFontWeightMedium);
     l.frame = CGRectMake(12, 0, w - 24, 18);
@@ -239,7 +239,7 @@ static void AddC(UIView* c, CGFloat* y, CGFloat w, NSString* s, int Config::*m) 
     AppendRow(c, ColorRow(w, s, m), y, w);
 }
 static void AddF(UIView* c, CGFloat* y, CGFloat w, NSString* label, NSString* ph,
-                 char* buf, size_t cap, UITextField** out = nullptr) {
+                 char* buf, size_t cap, UITextField* __strong* out = nullptr) {
     AppendRow(c, FieldRow(w, label, ph, buf, cap, out), y, w);
 }
 static void AddB(UIView* c, CGFloat* y, CGFloat w, NSString* s, void (^cb)(void)) {
