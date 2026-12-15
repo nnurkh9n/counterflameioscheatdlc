@@ -6,7 +6,10 @@ on:
 
 jobs:
   dylib:
-    runs-on: macos-latest
+    # arm64 hosted runners were starved for capacity ("not acquired by Runner
+    # of type hosted"), so build on the Intel pool and cross-compile to arm64.
+    runs-on: macos-15-intel
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
